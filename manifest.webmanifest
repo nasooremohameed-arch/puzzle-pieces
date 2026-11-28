@@ -1,6 +1,7 @@
 {
   "name": "Puzzle Pieces",
   "short_name": "Puzzle Pieces",
+"id": "/puzzle-pieces/",
   "description": "Free online jigsaw puzzles: play with friends, earn coins, unlock pictures.",
   "start_url": "./",
   "scope": "./",
