@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.nasooremohameed.puzzlepieces",
+    "sha256_cert_fingerprints": ["B3:F7:9E:86:76:70:89:19:65:42:08:08:17:07:9E:28:18:23:C0:7E:6E:00:1A:2E:82:A3:A3:47:B5:C4:24:BF"]
+  }
+}]
