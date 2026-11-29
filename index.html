@@ -466,7 +466,7 @@ const U=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1200&q=80
 const TH=["cat","fox","elephant","bird","owl","penguin","giraffe","fish","butterfly","river","waterfall","lake","ocean","forest","flowers","peaks","snow","desert","hills","city"];
 const KW={bird:"parrot",fish:"clownfish",peaks:"mountain",snow:"snow,forest",city:"city,night",hills:"green,hills"};
 const items=[
-["Curious cat","cat","photo-1514888286974-6c03e2ca1dba"],["Wild fox","fox","photo-1474511320723-9a56873867b5"],["Elephant","elephant","photo-1557050543-4d5f4e07ef46"],["Parrot","bird","photo-1444464666168-49d633b86797"],["Night owl","owl",""],["Penguin","penguin",""],["Giraffe","giraffe",""],["Clownfish","fish",""],["Butterfly","butterfly",""],["River valley","river",""],["Waterfall","waterfall","photo-1432405972618-c60b0225b8f9"],["Mountain lake","lake","photo-1470770841072-f978cf4d019e"],["Ocean sunset","ocean","photo-1500375592092-40eb2168fd21"],["Pine forest","forest","photo-1448375240586-882707db888b"],["Pink flowers","flowers","photo-1490750967868-88aa4486c946"],["Mountain peaks","peaks","photo-1464822759023-fed622ff2c3b"],["Snow forest","snow","photo-1517299321609-52687d1bc55a"],["Desert dunes","desert","photo-1509316785289-025f5b846b35"],["Green hills","hills","photo-1464278533981-50106e6176b1"],["City lights","city","photo-1519608487953-e999c86e7455"]
+["Curious cat","cat","photo-1514888286974-6c03e2ca1dba"],["Wild fox","fox","photo-1474511320723-9a56873867b5"],["Elephant","elephant","photo-1557050543-4d5f4e07ef46"],["Kingfisher","bird","photo-1444464666168-49d633b86797"],["Waterfall","waterfall","photo-1432405972618-c60b0225b8f9"],["Mountain lake","lake","photo-1470770841072-f978cf4d019e"],["Ocean sunset","ocean","photo-1500375592092-40eb2168fd21"],["Pine forest","forest","photo-1448375240586-882707db888b"],["Pink flowers","flowers","photo-1490750967868-88aa4486c946"],["Mountain peaks","peaks","photo-1464822759023-fed622ff2c3b"],["Snow forest","snow","photo-1517299321609-52687d1bc55a"],["Desert dunes","desert","photo-1509316785289-025f5b846b35"],["Green hills","hills","photo-1464278533981-50106e6176b1"],["City lights","city","photo-1519608487953-e999c86e7455"]
 ].map((a,n)=>({free:n<3,name:a[0],id:a[2],kw:KW[a[1]]||a[1],n:n+1,seed:TH.indexOf(a[1]),url:"",cat:["cat","fox","elephant","bird","owl","penguin","giraffe","fish","butterfly"].includes(a[1])?"animals":a[1]==="city"?"cities":"nature"}));
 const extra=["photo-1500534623283-312aade485b7","photo-1470252649378-9c29740c9fa8","photo-1518837695005-2083093ee35b","photo-1507371341162-763b5e419408","photo-1501785888041-af3ef285b470","photo-1441974231531-c6227db76b6e","photo-1507525428034-b723cf961d3e","photo-1472396961693-142e6e269027","photo-1469474968028-56623f02e42e","photo-1511497584788-876760111969","photo-1497250681960-ef046c08a56e","photo-1502082553048-f009c37129b9"];
 let extraI=0,sel=0,custom=null;
@@ -690,7 +690,7 @@ async function loadRepoPhotos(){
   try{const r=await fetch("photos/list.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(Array.isArray(j))files=j}}catch(e){}
  }
  if(!files.length){
-  try{const m=location.hostname.match(/^(.+)\.github\.io$/),repo=location.pathname.split("/")[1];
+  try{const m=location.hostname.match(/^(.+)\.github\.io$/),seg=location.pathname.split("/")[1]||"",repo=(!seg||/\./.test(seg))?(m?m[1]+".github.io":""):seg;
    if(m&&repo){const r=await fetch("https://api.github.com/repos/"+m[1]+"/contents/photos");if(r.ok){const a=await r.json();files=a.filter(x=>x.type==="file").map(x=>x.name);
     for(const dd of a.filter(x=>x.type==="dir").slice(0,8)){try{const r2=await fetch("https://api.github.com/repos/"+m[1]+"/contents/photos/"+encodeURIComponent(dd.name));if(r2.ok){(await r2.json()).filter(x=>x.type==="file").forEach(x=>files.push(dd.name+"/"+x.name))}}catch(e){}}}}}catch(e){}
  }
@@ -708,8 +708,8 @@ async function loadRepoPhotos(){
 const MORE=["lion","horse","deer","eagle","wolf","bear","river","waterfall","forest","mountain","lake","beach","flowers","sunset","tiger","whale","rabbit","canyon","meadow","dolphin","zebra","squirrel","island","autumn"];
 function loadMore(){
  for(let k=0;k<6;k++){
-  extraI++;const kw=MORE[(extraI-1)%MORE.length],round=Math.floor((extraI-1)/MORE.length);
-  items.push({name:kw.charAt(0).toUpperCase()+kw.slice(1)+(round?" "+(round+1):""),id:"",kw,n:200+extraI,seed:100+extraI*7,url:"",cat:["lion","horse","deer","eagle","wolf","bear","tiger","whale","rabbit","zebra","squirrel","dolphin"].includes(kw)?"animals":"nature"});
+  extraI++;
+  items.push({name:(lang==="ar"?"صورة ":"Photo ")+(items.length+1),id:"",kw:"",n:200+extraI,seed:100+extraI*7,url:"",cat:"photos"});
  }
  renderGallery();
  const g=$("galleryGrid");g.lastElementChild&&g.lastElementChild.scrollIntoView({behavior:"smooth",block:"end"});
